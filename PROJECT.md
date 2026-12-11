@@ -26,3 +26,13 @@ alongside our own software architecture.
 ## Development Principle
 Build independently, use open technologies responsibly,
 and progressively develop proprietary technology.
+
+## V0.1 Development Milestone
+
+- Text-to-image generation
+- Prompt enhancement
+- Image preview
+- Image download
+- Basic style selection
+
+Initial objective: Build a functional independent image-generation application.
