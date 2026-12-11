@@ -1,1 +1,66 @@
 
+:root {
+  --background: #030817;
+  --sidebar: #080f25;
+  --panel: #111d3b;
+  --card: #1a2848;
+  --cyan: #00e5ff;
+  --purple: #9550ff;
+  --white: #f2f3fa;
+  --muted: #aebbd0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+}
+
+#app {
+  display: flex;
+  min-height: 100vh;
+}
+
+#sidebar {
+  width: 250px;
+  min-height: 100vh;
+  background: var(--sidebar);
+  border-right: 1px solid #1c3150;
+}
+
+#workspace {
+  flex: 1;
+  min-width: 0;
+  padding: 28px;
+}
+
+#topbar {
+  height: 65px;
+  border-bottom: 1px solid #1c3150;
+  margin-bottom: 30px;
+}
+
+#creative-studio {
+  min-height: 75vh;
+  border: 1px solid #1c3150;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #111d3b, #080f25);
+  box-shadow: 0 0 35px rgba(0, 229, 255, 0.06);
+}
+
+@media (max-width: 768px) {
+  #sidebar {
+    width: 70px;
+  }
+
+  #workspace {
+    padding: 15px;
+  }
+}
