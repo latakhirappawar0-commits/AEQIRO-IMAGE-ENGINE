@@ -32,8 +32,11 @@ DEVICE = torch.device(
     "cuda" if torch.cuda.is_available() else "cpu"
 )
 
-os.makedirs("outputs", exist_ok=True)
-os.makedirs("checkpoints", exist_ok=True)
+OUTPUT_DIR = "/content/drive/MyDrive/VYREON/outputs"
+CHECKPOINT_DIR = "/content/drive/MyDrive/VYREON/checkpoints"
+
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+os.makedirs(CHECKPOINT_DIR, exist_ok=True)
 
 # Dataset preparation
 transform = transforms.Compose([
