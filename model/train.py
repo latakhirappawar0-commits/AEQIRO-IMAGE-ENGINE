@@ -115,6 +115,35 @@ optimizer_d = optim.Adam(
     betas=(0.5, 0.999)
 )
 
+# CHECKPOINT RESUME SYSTEM
+
+RESUME_PATH = os.path.join(
+    CHECKPOINT_DIR,
+    "training_state.pth"
+)
+
+START_EPOCH = 0
+
+if os.path.exists(RESUME_PATH):
+    checkpoint = torch.load(
+        RESUME_PATH,
+        map_location=DEVICE,
+        weights_only=True
+    )
+
+    generator.load_state_dict(checkpoint["generator"])
+    discriminator.load_state_dict(checkpoint["discriminator"])
+
+    optimizer_g.load_state_dict(checkpoint["optimizer_g"])
+    optimizer_d.load_state_dict(checkpoint["optimizer_d"])
+
+    START_EPOCH = checkpoint["epoch"]
+
+    print("Checkpoint restored!")
+    print("Resuming after epoch:", START_EPOCH)
+else:
+    print("Starting fresh training!")
+    
 # ------------------------------------------------------------
 # 6. TRAINING CONFIGURATION
 # ------------------------------------------------------------
