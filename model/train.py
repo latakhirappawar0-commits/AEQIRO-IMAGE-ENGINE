@@ -1,6 +1,8 @@
 
-# VYREON V0.3 TRAINING ENGINE
-# AEQIRO Technologies
+# ============================================================
+# VYREON V0.3 - TRAINING ENGINE
+# AEQIRO TECHNOLOGIES
+# ============================================================
 
 import os
 import torch
@@ -17,19 +19,20 @@ from config import (
     IMAGE_CHANNELS,
     BATCH_SIZE,
     LEARNING_RATE,
-    RANDOM_SEED
+    RANDOM_SEED,
+    EPOCHS
 )
 
 from networks import Generator, Discriminator, initialize_weights
 
 
-# -----------------------------
 # CONFIGURATION
-# -----------------------------
 
 torch.manual_seed(RANDOM_SEED)
 
-DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+DEVICE = torch.device(
+    "cuda" if torch.cuda.is_available() else "cpu"
+)
 
 DATA_DIR = "/content/data"
 BASE_DIR = "/content/drive/MyDrive/VYREON/V0.3"
@@ -40,16 +43,29 @@ OUTPUT_DIR = os.path.join(BASE_DIR, "outputs")
 os.makedirs(CHECKPOINT_DIR, exist_ok=True)
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-TOTAL_EPOCHS = 5
+TOTAL_EPOCHS = EPOCHS
 MAX_SAMPLES = 256
+
+RESUME_PATH = os.path.join(
+    CHECKPOINT_DIR,
+    "training_state_v03.pth"
+)
+
+GENERATOR_PATH = os.path.join(
+    CHECKPOINT_DIR,
+    "generator_v03.pth"
+)
+
+DISCRIMINATOR_PATH = os.path.join(
+    CHECKPOINT_DIR,
+    "discriminator_v03.pth"
+)
 
 print("VYREON V0.3 TRAINING")
 print("Device:", DEVICE)
 
 
-# -----------------------------
 # DATASET
-# -----------------------------
 
 transform = transforms.Compose([
     transforms.ToTensor(),
@@ -79,9 +95,7 @@ print("Dataset samples:", len(dataset))
 print("Training batches:", len(loader))
 
 
-# -----------------------------
 # MODEL INITIALIZATION
-# -----------------------------
 
 generator = Generator().to(DEVICE)
 discriminator = Discriminator().to(DEVICE)
@@ -104,11 +118,38 @@ optimizer_d = optim.Adam(
 )
 
 
-# -----------------------------
-# TRAINING
-# -----------------------------
+# RESUME TRAINING
 
-for epoch in range(TOTAL_EPOCHS):
+START_EPOCH = 0
+
+if os.path.exists(RESUME_PATH):
+
+    print("Previous V0.3 training state found.")
+
+    checkpoint = torch.load(
+        RESUME_PATH,
+        map_location=DEVICE,
+        weights_only=True
+    )
+
+    generator.load_state_dict(checkpoint["generator"])
+    discriminator.load_state_dict(checkpoint["discriminator"])
+
+    optimizer_g.load_state_dict(checkpoint["optimizer_g"])
+    optimizer_d.load_state_dict(checkpoint["optimizer_d"])
+
+    START_EPOCH = checkpoint["epoch"]
+
+    print("Resuming from epoch:", START_EPOCH + 1)
+
+else:
+
+    print("Starting fresh V0.3 training.")
+
+
+# TRAINING
+
+for epoch in range(START_EPOCH, TOTAL_EPOCHS):
 
     generator.train()
     discriminator.train()
@@ -132,6 +173,7 @@ for epoch in range(TOTAL_EPOCHS):
         )
 
         # Train discriminator
+
         optimizer_d.zero_grad()
 
         real_output = discriminator(real_images)
@@ -154,6 +196,7 @@ for epoch in range(TOTAL_EPOCHS):
         optimizer_d.step()
 
         # Train generator
+
         optimizer_g.zero_grad()
 
         generated_output = discriminator(fake_images)
@@ -174,14 +217,17 @@ for epoch in range(TOTAL_EPOCHS):
         f"Discriminator Loss: {average_d:.4f}"
     )
 
-    # Save preview
+    # SAVE PREVIEW
+
     generator.eval()
 
     with torch.no_grad():
+
         preview_noise = torch.randn(
             16, LATENT_DIM, 1, 1,
             device=DEVICE
         )
+
         preview_images = generator(preview_noise)
 
         save_image(
@@ -194,16 +240,22 @@ for epoch in range(TOTAL_EPOCHS):
             nrow=4
         )
 
-    # Save V0.3 checkpoints
-    torch.save(
-        generator.state_dict(),
-        os.path.join(CHECKPOINT_DIR, "generator_v03.pth")
-    )
+    # SAVE MODEL WEIGHTS
 
-    torch.save(
-        discriminator.state_dict(),
-        os.path.join(CHECKPOINT_DIR, "discriminator_v03.pth")
-    )
+    torch.save(generator.state_dict(), GENERATOR_PATH)
+    torch.save(discriminator.state_dict(), DISCRIMINATOR_PATH)
 
-print("VYREON V0.3 training completed.")
-print("Generator checkpoint saved.")
+    # SAVE COMPLETE TRAINING STATE
+
+    torch.save({
+        "epoch": epoch + 1,
+        "generator": generator.state_dict(),
+        "discriminator": discriminator.state_dict(),
+        "optimizer_g": optimizer_g.state_dict(),
+        "optimizer_d": optimizer_d.state_dict()
+    }, RESUME_PATH)
+
+    print("V0.3 checkpoint saved.")
+
+
+print("VYREON V0.3 TRAINING COMPLETED.")
