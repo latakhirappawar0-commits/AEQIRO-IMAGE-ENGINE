@@ -368,3 +368,52 @@ nav button.active {
     font-size: 8px;
   }
 }
+
+
+/* ============================================================
+   VYREON V0.3 - RESPONSIVE IMPROVEMENTS
+   ============================================================ */
+
+#topbar {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  #sidebar {
+    width: 105px;
+  }
+
+  .brand {
+    padding: 20px 5px;
+  }
+
+  .brand h2 {
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+
+  nav {
+    padding: 12px 5px;
+  }
+
+  nav button {
+    padding: 11px 5px;
+    font-size: 9px;
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  #topbar {
+    align-items: flex-start;
+  }
+
+  #topbar h3 {
+    font-size: 15px;
+  }
+
+  #creative-studio {
+    padding: 12px;
+  }
+}
+
