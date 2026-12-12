@@ -51,6 +51,10 @@ dataset = torchvision.datasets.CIFAR10(
     transform=transform
 )
 
+from torch.utils.data import Subset
+
+dataset = Subset(dataset, range(256))
+
 loader = torch.utils.data.DataLoader(
     dataset,
     batch_size=BATCH_SIZE,
@@ -81,7 +85,7 @@ optimizer_d = optim.Adam(
 
 print("VYREON training started on:", DEVICE)
 
-for epoch in range(EPOCHS):
+for epoch in range(1):
 
     for batch_index, (real_images, _) in enumerate(loader):
 
