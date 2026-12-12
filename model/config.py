@@ -1,27 +1,48 @@
 
+# ============================================================
 # VYREON MODEL CONFIGURATION
-# AEQIRO Technologies
+# AEQIRO TECHNOLOGIES
+# ============================================================
 
 MODEL_NAME = "VYREON"
 MODEL_VERSION = "0.3.0"
 
-# Image configuration
+# ------------------------------------------------------------
+# 1. IMAGE CONFIGURATION
+# ------------------------------------------------------------
+
 IMAGE_SIZE = 32
 IMAGE_CHANNELS = 3
 
-# Neural network configuration
+# ------------------------------------------------------------
+# 2. NEURAL NETWORK CONFIGURATION
+# ------------------------------------------------------------
+
 LATENT_DIM = 100
 FEATURES = 64
 
-# Training configuration
+# ------------------------------------------------------------
+# 3. TRAINING CONFIGURATION
+# ------------------------------------------------------------
+
 BATCH_SIZE = 32
 EPOCHS = 5
 LEARNING_RATE = 0.0002
 
-# Reproducibility
+# ------------------------------------------------------------
+# 4. REPRODUCIBILITY
+# ------------------------------------------------------------
+
 RANDOM_SEED = 42
 
-# Device preference
-DEVICE = "cuda"
+# ------------------------------------------------------------
+# 5. DEVICE PREFERENCE
+# ------------------------------------------------------------
 
-print("VYREON V0.3 configuration loaded.")
+DEVICE = "auto"
+
+# ------------------------------------------------------------
+# CONFIGURATION STATUS
+# ------------------------------------------------------------
+
+print(f"{MODEL_NAME} V{MODEL_VERSION} configuration loaded.")
