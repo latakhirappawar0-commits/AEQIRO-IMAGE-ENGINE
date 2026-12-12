@@ -12,38 +12,55 @@ from torchvision.utils import save_image
 from config import LATENT_DIM
 from networks import Generator
 
-# ------------------------------------------------------------
-# 1. CONFIGURATION
-# ------------------------------------------------------------
+
+# ============================================================
+# CONFIGURATION
+# ============================================================
 
 DEVICE = torch.device(
     "cuda" if torch.cuda.is_available() else "cpu"
 )
 
-CHECKPOINT_PATH = (
-    "/content/drive/MyDrive/VYREON/V0.3/checkpoints/"
+BASE_DIR = "/content/drive/MyDrive/VYREON/V0.3"
+
+CHECKPOINT_PATH = os.path.join(
+    BASE_DIR,
+    "checkpoints",
     "generator_v03.pth"
 )
 
-OUTPUT_DIR = (
-    "/content/drive/MyDrive/VYREON/V0.3/outputs"
+OUTPUT_DIR = os.path.join(
+    BASE_DIR,
+    "outputs"
 )
 
 IMAGE_COUNT = 16
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-print("VYREON V0.3 Generator")
+print("VYREON V0.3 IMAGE GENERATION")
 print("Device:", DEVICE)
 
-# ------------------------------------------------------------
-# 2. LOAD GENERATOR
-# ------------------------------------------------------------
+
+# ============================================================
+# CHECK GOOGLE DRIVE
+# ============================================================
+
+if not os.path.isdir("/content/drive/MyDrive"):
+    raise RuntimeError(
+        "Google Drive is not mounted. "
+        "Mount Drive before running image generation."
+    )
+
+
+# ============================================================
+# LOAD GENERATOR CHECKPOINT
+# ============================================================
 
 if not os.path.exists(CHECKPOINT_PATH):
     raise FileNotFoundError(
-        "VYREON V0.3 checkpoint not found. "
-        "Train and save the V0.3 Generator first."
+        "VYREON V0.3 Generator checkpoint not found. "
+        "Complete training before generating images."
     )
 
 generator = Generator().to(DEVICE)
@@ -58,13 +75,14 @@ generator.load_state_dict(state_dict)
 
 generator.eval()
 
-print("Generator checkpoint loaded!")
+print("Generator checkpoint loaded successfully.")
 
-# ------------------------------------------------------------
-# 3. GENERATE IMAGES
-# ------------------------------------------------------------
 
-with torch.no_grad():
+# ============================================================
+# GENERATE IMAGES
+# ============================================================
+
+with torch.inference_mode():
 
     noise = torch.randn(
         IMAGE_COUNT,
@@ -76,9 +94,21 @@ with torch.no_grad():
 
     generated_images = generator(noise)
 
-# ------------------------------------------------------------
-# 4. SAVE OUTPUT
-# ------------------------------------------------------------
+    if not torch.isfinite(generated_images).all():
+        raise RuntimeError(
+            "Generated images contain invalid numerical values."
+        )
+
+    if generated_images.shape[1:] != (3, 32, 32):
+        raise RuntimeError(
+            "Unexpected image dimensions: "
+            f"{tuple(generated_images.shape)}"
+        )
+
+
+# ============================================================
+# SAVE GENERATED OUTPUT
+# ============================================================
 
 OUTPUT_PATH = os.path.join(
     OUTPUT_DIR,
@@ -92,12 +122,14 @@ save_image(
     nrow=4
 )
 
+
+# ============================================================
+# COMPLETION
+# ============================================================
+
 print("Image generation completed!")
 print("Images generated:", IMAGE_COUNT)
+print("Image dimensions: 32 x 32 RGB")
 print("Saved at:", OUTPUT_PATH)
-
-# ------------------------------------------------------------
-# 5. COMPLETION
-# ------------------------------------------------------------
 
 print("VYREON V0.3 inference completed!")
