@@ -36,3 +36,22 @@ and progressively develop proprietary technology.
 - Basic style selection
 
 Initial objective: Build a functional independent image-generation application.
+
+## VYREON V0.3
+
+### Architecture Improvements
+- Spectral Normalization in Discriminator
+- Improved GAN training stability
+- Original randomly initialized architecture
+- Independent V0.3 checkpoints
+
+### Development Status
+- V0.1: Initial architecture and training test completed
+- V0.2: Automatic checkpoint resume implemented
+- V0.3: Architecture upgrade in development
+
+### Future Goals
+- Improve image quality
+- Improve training efficiency
+- Develop text-conditioned image generation
+- Integrate with AEQIRO Image Engine UI
