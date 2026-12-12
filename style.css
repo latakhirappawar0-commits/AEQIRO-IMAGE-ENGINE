@@ -23,6 +23,19 @@ body {
   font-family: Arial, sans-serif;
 }
 
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+button:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
 #app {
   display: flex;
   min-height: 100vh;
@@ -30,6 +43,7 @@ body {
 
 #sidebar {
   width: 250px;
+  flex-shrink: 0;
   min-height: 100vh;
   background: var(--sidebar);
   border-right: 1px solid #1c3150;
@@ -42,30 +56,37 @@ body {
 }
 
 #topbar {
-  height: 65px;
+  min-height: 65px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px;
   border-bottom: 1px solid #1c3150;
   margin-bottom: 30px;
 }
 
+#topbar p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.status {
+  color: #55e8b0;
+  font-size: 10px;
+  text-align: right;
+}
+
 #creative-studio {
   min-height: 75vh;
+  padding: 35px;
   border: 1px solid #1c3150;
   border-radius: 20px;
   background: linear-gradient(145deg, #111d3b, #080f25);
   box-shadow: 0 0 35px rgba(0, 229, 255, 0.06);
 }
 
-@media (max-width: 768px) {
-  #sidebar {
-    width: 70px;
-  }
-
-  #workspace {
-    padding: 15px;
-  }
-}
-
-/* VYREON BRANDING */
+/* BRANDING */
 
 .brand {
   padding: 30px 22px;
@@ -116,27 +137,7 @@ nav button.active {
   margin: 30px 18px;
 }
 
-#topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 20px;
-}
-
-#topbar p {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 6px;
-}
-
-.status {
-  color: #55e8b0;
-  font-size: 10px;
-}
-
-#creative-studio {
-  padding: 35px;
-}
+/* CREATIVE STUDIO */
 
 .welcome {
   text-align: center;
@@ -164,6 +165,8 @@ nav button.active {
   font-size: 13px;
   line-height: 1.7;
 }
+
+/* GENERATOR */
 
 .generator {
   max-width: 760px;
@@ -229,11 +232,19 @@ nav button.active {
   border-radius: 9px;
   font-weight: bold;
   cursor: pointer;
+  transition: box-shadow .2s, opacity .2s;
 }
 
-#generate:hover {
+#generate:hover:not(:disabled) {
   box-shadow: 0 0 22px rgba(0,229,255,.35);
 }
+
+#generate:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+/* PREVIEW */
 
 .preview {
   max-width: 760px;
@@ -260,10 +271,20 @@ nav button.active {
   margin-bottom: 8px;
 }
 
+.preview p {
+  overflow-wrap: anywhere;
+}
+
 .prompt-display {
   margin-top: 15px;
   overflow-wrap: anywhere;
 }
+
+.error-message {
+  color: #ff8b8b;
+}
+
+/* FOOTER */
 
 #creative-studio footer {
   text-align: center;
@@ -272,6 +293,24 @@ nav button.active {
   letter-spacing: 1.5px;
   margin-top: 35px;
 }
+
+/* TABLET */
+
+@media (max-width: 768px) {
+  #sidebar {
+    width: 190px;
+  }
+
+  #workspace {
+    padding: 15px;
+  }
+
+  #creative-studio {
+    padding: 22px;
+  }
+}
+
+/* MOBILE */
 
 @media (max-width: 600px) {
   #sidebar {
@@ -303,8 +342,16 @@ nav button.active {
     text-align: center;
   }
 
+  #workspace {
+    padding: 10px;
+  }
+
   #creative-studio {
     padding: 15px;
+  }
+
+  .generator {
+    padding: 16px;
   }
 
   .controls {
@@ -317,6 +364,7 @@ nav button.active {
   }
 
   .status {
+    max-width: 125px;
     font-size: 8px;
   }
 }
