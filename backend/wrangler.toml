@@ -1,1 +1,17 @@
 
+# ============================================================
+# VYREON V0.3 - CLOUDFLARE WORKER CONFIGURATION
+# AEQIRO TECHNOLOGIES
+# ============================================================
+
+name = "vyreon-api"
+
+main = "worker.js"
+
+compatibility_date = "2026-12-12"
+
+workers_dev = true
+
+[observability]
+enabled = true
+
