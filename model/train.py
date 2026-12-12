@@ -1,8 +1,8 @@
 
 # ============================================================
-# VYREON V0.1 TRAINING ENGINE
+# VYREON V0.2 TRAINING ENGINE
 # AEQIRO TECHNOLOGIES
-# Original randomly initialized GAN architecture
+# Original randomly initialized GAN
 # ============================================================
 
 import os
@@ -54,6 +54,11 @@ CHECKPOINT_DIR = "/content/drive/MyDrive/VYREON/checkpoints"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 os.makedirs(CHECKPOINT_DIR, exist_ok=True)
 
+RESUME_PATH = os.path.join(
+    CHECKPOINT_DIR,
+    "training_state.pth"
+)
+
 # ------------------------------------------------------------
 # 3. DATASET PREPARATION
 # ------------------------------------------------------------
@@ -73,7 +78,7 @@ dataset = torchvision.datasets.CIFAR10(
     transform=transform
 )
 
-# Small initial pipeline test: 256 images
+# Initial small training dataset
 dataset = Subset(dataset, range(256))
 
 loader = DataLoader(
@@ -115,16 +120,19 @@ optimizer_d = optim.Adam(
     betas=(0.5, 0.999)
 )
 
-# CHECKPOINT RESUME SYSTEM
+# ------------------------------------------------------------
+# 6. TRAINING CONFIGURATION
+# ------------------------------------------------------------
 
-RESUME_PATH = os.path.join(
-    CHECKPOINT_DIR,
-    "training_state.pth"
-)
-
+TOTAL_EPOCHS = 5
 START_EPOCH = 0
 
+# ------------------------------------------------------------
+# 7. AUTOMATIC CHECKPOINT RESUME
+# ------------------------------------------------------------
+
 if os.path.exists(RESUME_PATH):
+
     checkpoint = torch.load(
         RESUME_PATH,
         map_location=DEVICE,
@@ -141,23 +149,17 @@ if os.path.exists(RESUME_PATH):
 
     print("Checkpoint restored!")
     print("Resuming after epoch:", START_EPOCH)
+
 else:
     print("Starting fresh training!")
-    
-# ------------------------------------------------------------
-# 6. TRAINING CONFIGURATION
-# ------------------------------------------------------------
 
-TOTAL_EPOCHS = 1
-
-print("VYREON training started!")
-print("Epochs:", TOTAL_EPOCHS)
+print("Total target epochs:", TOTAL_EPOCHS)
 
 # ------------------------------------------------------------
-# 7. TRAINING LOOP
+# 8. TRAINING LOOP
 # ------------------------------------------------------------
 
-for epoch in range(TOTAL_EPOCHS):
+for epoch in range(START_EPOCH, TOTAL_EPOCHS):
 
     generator.train()
     discriminator.train()
@@ -241,9 +243,9 @@ for epoch in range(TOTAL_EPOCHS):
         f"Discriminator Loss: {average_d_loss:.4f}"
     )
 
-    # ------------------------------
-    # SAVE GENERATED IMAGES
-    # ------------------------------
+    # --------------------------------------------------------
+    # 9. SAVE GENERATED IMAGE PREVIEW
+    # --------------------------------------------------------
 
     generator.eval()
 
@@ -269,9 +271,9 @@ for epoch in range(TOTAL_EPOCHS):
             nrow=4
         )
 
-    # ------------------------------
-    # SAVE MODEL CHECKPOINTS
-    # ------------------------------
+    # --------------------------------------------------------
+    # 10. SAVE INDIVIDUAL MODEL CHECKPOINTS
+    # --------------------------------------------------------
 
     torch.save(
         generator.state_dict(),
@@ -289,11 +291,28 @@ for epoch in range(TOTAL_EPOCHS):
         )
     )
 
+    # --------------------------------------------------------
+    # 11. SAVE COMPLETE TRAINING STATE
+    # --------------------------------------------------------
+
+    torch.save(
+        {
+            "epoch": epoch + 1,
+            "generator": generator.state_dict(),
+            "discriminator": discriminator.state_dict(),
+            "optimizer_g": optimizer_g.state_dict(),
+            "optimizer_d": optimizer_d.state_dict()
+        },
+        RESUME_PATH
+    )
+
+    print("Training state saved!")
+
 # ------------------------------------------------------------
-# 8. TRAINING COMPLETED
+# 12. TRAINING COMPLETED
 # ------------------------------------------------------------
 
-print("VYREON training test completed!")
-
+print("VYREON V0.2 training completed!")
 print("Generated images:", OUTPUT_DIR)
 print("Model checkpoints:", CHECKPOINT_DIR)
+print("Resume checkpoint:", RESUME_PATH)
