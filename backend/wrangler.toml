@@ -1,27 +1,16 @@
 
-# VYREON MODEL CONFIGURATION
-# AEQIRO Technologies
+# ============================================================
+# VYREON V0.3 - CLOUDFLARE WORKER CONFIGURATION
+# AEQIRO TECHNOLOGIES
+# ============================================================
 
-MODEL_NAME = "VYREON"
-MODEL_VERSION = "0.3.0"
+name = "vyreon-api"
 
-# Image configuration
-IMAGE_SIZE = 32
-IMAGE_CHANNELS = 3
+main = "worker.js"
 
-# Neural network configuration
-LATENT_DIM = 100
-FEATURES = 64
+compatibility_date = "2026-12-12"
 
-# Training configuration
-BATCH_SIZE = 32
-EPOCHS = 5
-LEARNING_RATE = 0.0002
+workers_dev = true
 
-# Reproducibility
-RANDOM_SEED = 42
-
-# Device preference
-DEVICE = "cuda"
-
-print("VYREON V0.3 configuration loaded.")
+[observability]
+enabled = true
