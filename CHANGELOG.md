@@ -2,28 +2,43 @@
 # VYREON CHANGELOG
 ### AEQIRO Technologies
 
-## V0.3.0
-- Introduced updated Generator and Discriminator architecture.
-- Added spectral normalization to the Discriminator.
-- Added random weight initialization.
-- Created separate V0.3 training checkpoints.
-- Added training recovery support.
-- Added image generation script.
-- Added model evaluation system.
-- Added model testing system.
-- Added model information documentation.
+All notable development changes to VYREON are documented here.
 
-## V0.2.0
-- Introduced CIFAR-10 training pipeline.
-- Added checkpoint saving.
+## [V0.3.0] — Architecture Upgrade
+
+- Introduced an updated DCGAN-style Generator and Discriminator.
+- Added spectral normalization to Discriminator convolution layers.
+- Implemented random weight initialization.
+- Separated V0.3 model checkpoints.
+- Improved automatic training checkpoint recovery.
+- Added an image generation script.
+- Added a model evaluation system.
+- Added a model testing system.
+- Updated technical model documentation.
+- Improved project documentation.
+
+## [V0.2.0] — Training Improvements
+
+- Introduced the CIFAR-10 training pipeline.
+- Added model checkpoint saving.
 - Added basic image generation previews.
-- Added training recovery.
+- Implemented training recovery support.
 
-## V0.1.0
-- Initial Generator and Discriminator architecture.
-- Initial training engine.
-- Basic model configuration.
+## [V0.1.0] — Initial Development
+
+- Created the initial Generator architecture.
+- Created the initial Discriminator architecture.
+- Developed the first training engine.
+- Added basic model configuration.
+- Started initial model experiments.
 
 ---
 
-VYREON is an ongoing research and development project.
+## Development Notes
+
+- VYREON is an ongoing AI research and software development project.
+- Current generation uses random latent noise.
+- Text-to-image generation is not yet implemented.
+- Model quality and performance require further testing.
+
+**Developed by AEQIRO Technologies.**
